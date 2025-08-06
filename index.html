@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Emerald Rogue Helper</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔥 Pokémon Emerald Rogue Helper</h1>
+            <p>Strategic team analysis and recommendations for Pokémon Emerald Rogue</p>
+        </header>
+
+        <main>
+            <div class="team-input-section">
+                <div class="user-team">
+                    <h2>Your Team</h2>
+                    <div id="user-team-container">
+                        <div class="pokemon-input">
+                            <input type="text" class="pokemon-name" placeholder="Pokémon Name" list="pokemon-datalist" onchange="updateAutoComplete(this)">
+                            <input type="number" class="pokemon-level" placeholder="Level" min="1" max="100" value="50">
+                            <input type="text" class="pokemon-item" placeholder="Held Item (optional)" list="items-datalist">
+                            <input type="text" class="pokemon-ability" placeholder="Ability (optional)" list="abilities-datalist">
+                            <div class="moves-container">
+                                <input type="text" class="pokemon-move" placeholder="Move 1 (optional)" list="moves-datalist">
+                                <input type="text" class="pokemon-move" placeholder="Move 2 (optional)" list="moves-datalist">
+                                <input type="text" class="pokemon-move" placeholder="Move 3 (optional)" list="moves-datalist">
+                                <input type="text" class="pokemon-move" placeholder="Move 4 (optional)" list="moves-datalist">
+                            </div>
+                            <button class="remove-pokemon" onclick="removePokemon(this)">Remove</button>
+                        </div>
+                    </div>
+                    <button id="add-user-pokemon" onclick="addPokemon('user-team-container')">Add Pokémon</button>
+                </div>
+
+                <div class="enemy-team">
+                    <h2>Enemy Team</h2>
+                    <div id="enemy-team-container">
+                        <div class="pokemon-input">
+                            <input type="text" class="pokemon-name" placeholder="Pokémon Name" list="pokemon-datalist" onchange="updateAutoComplete(this)">
+                            <input type="number" class="pokemon-level" placeholder="Level" min="1" max="100" value="50">
+                            <input type="text" class="pokemon-item" placeholder="Suspected Item" list="items-datalist">
+                            <input type="text" class="pokemon-ability" placeholder="Suspected Ability" list="abilities-datalist">
+                            <div class="moves-container">
+                                <input type="text" class="pokemon-move" placeholder="Known/Suspected Move 1" list="moves-datalist">
+                                <input type="text" class="pokemon-move" placeholder="Known/Suspected Move 2" list="moves-datalist">
+                                <input type="text" class="pokemon-move" placeholder="Known/Suspected Move 3" list="moves-datalist">
+                                <input type="text" class="pokemon-move" placeholder="Known/Suspected Move 4" list="moves-datalist">
+                            </div>
+                            <button class="remove-pokemon" onclick="removePokemon(this)">Remove</button>
+                        </div>
+                    </div>
+                    <button id="add-enemy-pokemon" onclick="addPokemon('enemy-team-container')">Add Pokémon</button>
+                </div>
+            </div>
+
+            <div class="analyze-section">
+                <button id="analyze-btn" onclick="analyzeTeams()">🔍 Analyze Teams</button>
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing teams using PokeAPI data...</p>
+                </div>
+            </div>
+
+            <div id="results" class="results hidden">
+                <div class="recommendations">
+                    <h2>📋 Recommendations</h2>
+                    <div id="recommended-pokemon" class="recommendation-section">
+                        <h3>Recommended Pokémon to Use</h3>
+                        <div class="recommendation-content"></div>
+                    </div>
+                    
+                    <div id="suggested-moves" class="recommendation-section">
+                        <h3>Suggested Moves</h3>
+                        <div class="recommendation-content"></div>
+                    </div>
+                    
+                    <div id="recommended-items" class="recommendation-section">
+                        <h3>Recommended Items</h3>
+                        <div class="recommendation-content"></div>
+                    </div>
+                </div>
+
+                <div class="warnings">
+                    <h2>⚠️ Strategy Analysis</h2>
+                    <div id="broken-strategies" class="warning-section">
+                        <h3>Potentially Broken Strategies Identified</h3>
+                        <div class="warning-content"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Data provided by <a href="https://pokeapi.co" target="_blank">PokeAPI</a> | 
+               Based on Pokémon Emerald Rogue v2.0</p>
+        </footer>
+    </div>
+
+    <datalist id="pokemon-datalist">
+        <!-- Pokemon names will be populated here -->
+    </datalist>
+    
+    <datalist id="items-datalist">
+        <!-- Items will be populated here -->
+    </datalist>
+    
+    <datalist id="abilities-datalist">
+        <!-- Abilities will be populated here -->
+    </datalist>
+    
+    <datalist id="moves-datalist">
+        <!-- Moves will be populated here -->
+    </datalist>
+
+    <script src="script.js"></script>
+</body>
+</html>

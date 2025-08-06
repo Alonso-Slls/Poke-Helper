@@ -1,0 +1,324 @@
+Research Report: Design and Strategy for a Pokémon Emerald Rogue Interactive App
+
+This report presents a comprehensive analysis and strategic framework for developing an interactive app tailored to *Pokémon Emerald Rogue* (PER), a roguelike Game Boy Advance ROM hack. The goal is to assist players in making informed decisions during team building, battling, and catching, while also identifying and mitigating broken or overpowered strategies. The app will utilize external data sources such as the [PokeAPI](https://pokeapi.co) and internal game mechanics derived from the official v2.0 [changelog](https://gbacodes.com/pokemon-emerald-rogue-v2-0-changelog/) and supplementary web searches.
+
+
+⸻
+
+
+1. Overview of Pokémon Emerald Rogue
+
+1.1 Game Identity and Features
+
+*Pokémon Emerald Rogue* is a major ROM hack of the original *Pokémon Emerald*, created by Pokabbie and released in version 2.0 on July 2, 2024[1]. It introduces a roguelike structure, where each "Adventure" (playthrough) is procedurally generated, featuring randomized encounters, evolving difficulty, and permanent progression elements in a customizable Hub[1].
+
+
+Key modifications include:
+• Inclusion of Pokémon from all nine generations, including those from *Pokémon Scarlet & Violet* and their DLCs[1].
+• Dynamic overworld Pokémon encounters, where Pokémon follow the player and spawn freely in the wild, with optional return to traditional grass encounters[1].
+• Introduction of modern battle mechanics: **Tera** and **Dynamax**, unlocked after completing the first Adventure[1].
+
+
+⸻
+
+
+2. Core App Design and Functionality
+
+The goal is to develop a **simple, interactive, and user-friendly app** that helps players strategize effectively. The app will allow users to input their team and the enemy team, then generate data-driven recommendations.
+
+
+2.1 App Inputs
+
+The app will require two primary inputs:
+
+• **User Team**: For each Pokémon, the user inputs:
+- Name
+- Level
+- Current moveset (or defaults to level-up/most recent learnset)
+- Held item (optional)
+- Ability (optional)
+
+• **Enemy Team**: For each enemy Pokémon, the user inputs:
+- Name (or estimated species)
+- Estimated moves (especially STAB, recovery, or status)
+- Suspected held items (e.g., Choice Band, Leftovers)
+- Level (if known)
+
+
+All Pokémon data (types, stats, moves, abilities) will be retrieved dynamically via the [PokeAPI](https://pokeapi.co) at runtime[1].
+
+
+⸻
+
+
+2.2 App Outputs
+
+The app will generate four key recommendations, as specified in the task:
+
+
+2.2.1 Recommended Pokémon to Use Against the Enemy Team
+
+The app will analyze the user’s team and suggest which Pokémon are most effective based on **type coverage and resistances**.
+
+
+For instance:
+• If the enemy team is heavy on Fighting-type Pokémon, recommend **Corviknight (Steel/Flying)** due to quadruple resistance.
+• If the enemy has Water- and Fire-type threats, recommend **Tinkaton (Steel/Fairy)** for resistances and super-effective STAB.
+• A physical attacker-heavy team may be countered by **Rillaboom (Grass)** with **Grassy Glide**, which gains priority on Grassy Terrain.
+
+
+These recommendations will be ranked by overall synergy, bulk, and counter potential.
+
+
+2.2.2 Suggested Moves for Each Recommended Pokémon
+
+The app will propose optimal movesets by:
+• Prioritizing **super-effective** and **high-power** moves,
+• Including **coverage** options to handle multiple types,
+• Leveraging **status** or **utility** moves (e.g., Taunt, U-turn),
+• Avoiding **banned moves**, such as **Toxic** and **Scald**, which were explicitly excluded from PER to prevent abuse[1].
+
+
+Example suggestions:
+• **Tinkaton**: [Sword Dance, Stomping Tantrum (ground coverage), Knock Off (utility), U-turn (pivot)]
+• **Corviknight**: [Roost, Brave Bird, Iron Defense, U-turn]
+• **Rillaboom**: [Grassy Glide, Knock Off, Acrobatics (with Flying Gem or no item), U-turn]
+
+
+The app will retrieve move details (power, accuracy, type, PP) from PokeAPI to calculate effectiveness.
+
+
+2.2.3 Recommended Held Items
+
+Due to a core game mechanic, **most held items in PER are now infinite-use**, removing a key balance factor from standard Pokémon games. This significantly impacts strategy and increases the risk of broken combos[1].
+
+
+The app will recommend items with strategic intent while cautioning against exploitative builds:
+
+• **Tinkaton**: *Life Orb* (boosted damage without depleting), *Choice Scarf* (if not setting up), but *avoid Focus Sash abuse in infinite loops*
+• **Corviknight**: *Leftovers* (sustainable recovery), *Assault Vest* (special defense focus)
+• **Rillaboom**: *Terrain Extender* (prolongs Grassy Glide priority), *Life Orb* (for burst damage)
+
+
+Berserk Gene-type items and infinite Focus Sash usage will be flagged as potentially exploitative.
+
+
+2.2.4 Identified Broken Strategies and Suggested Alternatives
+
+A major concern in PER is the potential for **broken strategies** enabled by mechanics such as infinite item use, infinite TMs, and 4× battle speed[1]. The app will identify and warn against these, offering balanced alternatives.
+
+
+⸻
+
+
+3. Analysis of Broken or Overpowered Strategies
+
+3.1 Infinite Stat-Boost Looping
+
+The most prominent exploitable strategy in PER is **infinite stat-boost looping**, particularly using **Sword Dance** or **Dragon Dance** in conjunction with infinite-use held items.
+
+• **Evidence for Sword Dance's presence**: Multiple community discussions confirm that **Sword Dance is available**, such as a Reddit post stating, "Swords dance with a focus sash to guarantee live a turn is nice too"[2], and a RetroAchievements page noting: "It even has access to both Swords Dance and Nasty Plot"[5]. This proves it is accessible in PER.
+
+• **Dragon Dance** is also accessible and referenced in player strategies[14], and the changelog notes visual artifacts with it under 4× speed[1].
+
+
+**Why is this broken?**
+• Held items like **Focus Sash** and **Lum Berry** do not deplete and are auto-replenished from inventory[1].
+• With 4× battle speed and infinite TMs/TRs, a user can **spam a sweeper** like **Toxtricity** with **Sword Dance + Max Geyser** extremely quickly.
+• Combined with Trick Room or terrain effects, this can lead to **uninterrupted setup and OHKO sweeps**.
+
+
+**App Recommendation**:
+The app will flag:
+
+> **WARNING**: Infinite stat-boosting loops using Sword Dance or Dragon Dance with reusable items are common and potentially overpowered. While effective, they reduce team diversity and game challenge.
+
+
+**Suggested Alternatives**:
+1. **Focus on balanced coverage** rather than one-movement sweepers.
+2. **Use priority moves** (e.g., Aqua Jet, Mach Punch, Grassy Glide) to outspeed setup users.
+3. **Employ status moves** like **Burn** (to reduce physical attack) or **Paralysis** (speed reduction) to counter sweepers.
+4. **Use Taunt** to prevent stat-boosting entirely.
+5. **Revenge killing** with fast, powerful Pokémon like **Dragonite** (with Choice Scarf).
+
+
+⸻
+
+
+3.2 Overpowered Healer/Glitch Abuse via Infinite Items
+
+Because **berries and most held items are infinite**, **healing and status curing** are trivialized.
+
+
+For example:
+• **Sitrus Berry** triggers when HP drops below 50%, and with auto-replenishment, it becomes effectively infinite healing.
+• A **Lum Berry** user (e.g., **Spectrier**) can **remove status every turn**, enabling infinite Toxic stalling or Substitute chains.
+
+
+**App Mitigation**: Recommend avoiding infinite-use items in competitive or challenge runs. Suggest **Strategic over Reliability** – e.g., use **Leftovers** for steady healing over **Sitrus Berry** for burst recovery.
+
+
+⸻
+
+
+4. Intelligent Plan for Catching and Battling
+
+4.1 Catching Process Strategy
+
+The catching mechanics in PER have been significantly reworked[1]:
+
+• **Reduced catching bonuses**: After catching a species 2 or 4 times on a route, all artificial catch bonuses (e.g., from items, status) are disabled, preventing "IV fishing" or team stacking[1].
+• **Legendary catching**: Legendaries enter an **enraged state** and must be reduced to **1 HP** (they endure at 1 HP) before becoming catchable, increasing resource investment and nerfing Quick Ball strategies[1].
+• **Master Ball availability**: Only obtainable in **Team Hideouts** (Rocket, Aqua, etc.), which appear randomly during Adventures[1].
+
+
+**Recommended Catching Plan**:
+1. **Use appropriate Poké Balls**: Standard catching uses Poké Balls, Great Balls, Ultra Balls. Use **Timer Balls** after 30 turns.
+2. **Status infliction**: Always **put targets to sleep or paralyze** before catching.
+3. **Use Pokéblocks**: In Adventures, **Pokeblocks** can reroll encounters or attract specific types via **Honey Tree**, increasing odds of finding desired Pokémon[1].
+4. **Avoid overcatching**: Due to diminishing returns after 4 catches, limit captures per species per route.
+5. **Save before legendary attempts**: Due to the resource-heavy process (draining to 1 HP), save scumming is advised.
+
+
+⸻
+
+
+4.2 Battle Strategy Framework
+
+4.2.1 Turn Priority and Speed Control
+• The app will prioritize high-Speed Pokémon or recommend **Choice Scarf** for revenge killing.
+• Take advantage of **Tera-type changes**: Teraing a Pokémon changes its type to match the Tera Type, enabling new super-effective options[1].
+
+
+**Example**: Terastallizing a **Normal-type** Pokémon to **Dragon** can turn it into a super-effective attacker against Dragon types.
+
+
+4.2.2 Stat Stage Limits
+• While the changelog doesn’t specify limits, assume standard +6 / −6 stat stages apply.
+• The app will prevent suggesting more than **three Sword Dances** in a row unless the enemy lacks disruption.
+
+
+4.2.3 Team Synergy and Hazards
+• Though entry hazards (Spikes, Stealth Rock) are not confirmed, the app will recommend balanced teams with:
+- **Pivoters** (e.g., U-turn users)
+- **Special and Physical Walls**
+- **Weather/terrain setters** if available
+
+
+⸻
+
+
+5. App Implementation Roadmap
+
+5.1 Technical Architecture
+• **Frontend**: Simple web interface (HTML/CSS/JavaScript) or mobile app (Flutter) for easy access.
+• **Backend**: Python-based logic using:
+- **PokeAPI integration** (for Pokémon, move, and type data)
+- **Local JSON database** for PER-specific overrides (e.g., banned moves like Toxic, infinite item rule, etc.)
+• **User Flow**:
+1. Input team
+2. Input enemy team
+3. Click "Analyze"
+4. View recommendations and warnings
+
+
+5.2 Data Processing Logic
+
+def recommend_pokemon(user_team, enemy_team):
+    recommendations = []
+    for enemy in enemy_team:
+        for ally in user_team:
+            if is_super_effective(ally, enemy):
+                recommendations.append(ally)
+            if is_resistant(ally, enemy.moves):
+                recommendations.append(ally)
+    return rank_by_coverage_and_stats(recommendations)
+
+
+Move data, type matchups, and stats will all be pulled from PokeAPI.
+
+
+5.3 User Experience (UX) Design
+• Minimalistic, mobile-friendly interface.
+• Dropdown menus for Pokémon selection (auto-complete).
+• Color-coded effectiveness:
+- Red: 4× weakness
+- Orange: 2× weakness
+- Green: 2× resistance
+- Dark Green: 4× resistance
+• Clear warnings for broken strategies using attention-grabbing icons.
+
+
+⸻
+
+
+6. Conclusion and Final Recommendations
+
+The *Pokémon Emerald Rogue* app will serve as a strategic companion, combining real-time data from **PokeAPI** with deep knowledge of PER’s unique mechanics to provide actionable insights. The presence of **infinite-use items**, **infinite TMs/TRs**, and **4× battle speed** creates exploitable conditions for **infinite stat-boost loops**, particularly with **Sword Dance** and **Dragon Dance**[1][5]. The app will **warn users** about these strategies and promote balanced, skillful play.
+
+
+Final Output Example
+
+{
+  "recommended_pokemon": [
+    "Tinkaton (high Speed, Steel/Fairy coverage)",
+    "Corviknight (bulky, resists Fighting)",
+    "Rillaboom (Grass, strong setup potential)"
+  ],
+  "suggested_moves": {
+    "Tinkaton": ["Sword Dance", "Stomping Tantrum", "Knock Off", "U-turn"],
+    "Corviknight": ["Iron Defense", "Roost", "Brave Bird", "U-turn"],
+    "Rillaboom": ["Grassy Glide", "Knock Off", "Acrobatics"]
+  },
+  "recommended_items": {
+    "Tinkaton": "Life Orb or Choice Scarf (avoid Focus Sash abuse)",
+    "Corviknight": "Leftovers or Assault Vest",
+    "Rillaboom": "Terrain Extender or Life Orb"
+  },
+  "broken_strategies_identified": [
+    {
+      "name": "Infinite Stat-Boost Looping",
+      "description": "Using Sword Dance or Dragon Dance repeatedly with infinite-use items like Focus Sash.",
+      "why_broken": "Held items do not deplete, enabling reliable setup even with risky strategies.",
+      "suggested_alternatives": [
+        "Use Pokémon with priority moves",
+        "Leverage status conditions (e.g., paralysis)",
+        "Employ Taunt or Magic Coat to disrupt setup"
+      ]
+    }
+  ]
+}
+
+
+With this design, the app will fulfill all requirements—delivering intelligent recommendations while promoting fair and engaging gameplay in *Pokémon Emerald Rogue*.
+
+
+References:
+[1]: https://gbacodes.com/pokemon-emerald-rogue-v2-0-changelog/
+[2]: https://www.reddit.com/r/PokemonEmeraldRogue/comments/1en4725/need_advice/
+[3]: https://www.pokecommunity.com/threads/pokemon-emerald-rogue.479406/
+[4]: https://m.youtube.com/watch?v=X_wwMJGkxAM
+[5]: https://retroachievements.org/achievement/282131
+[6]: https://www.youtube.com/watch?v=PAkQUbDb75s
+[7]: https://gamefaqs.gamespot.com/boards/921905-pokemon-emerald-version/56181691
+[8]: https://www.youtube.com/watch?v=zggzBbXM8XM
+[9]: https://www.youtube.com/watch?v=A-7pfKnonhE
+[10]: https://www.youtube.com/watch?v=UNZkWjNcCHU&pp=0gcJCfwAo7VqN5tD
+[11]: https://www.youtube.com/watch?v=WPPy1ZCIvUk
+[12]: https://www.reddit.com/r/PokemonEmeraldRogue/comments/1e7bitg/tips_for_runs_v20/
+[13]: https://www.youtube.com/watch?v=C0xg5eGB66o
+[14]: https://www.tiktok.com/discover/how-to-get-dragon-dance-in-pokemon-emerald
+[15]: https://www.youtube.com/watch?v=Z5Yc3XMFA_U
+[16]: https://www.youtube.com/watch?v=A-7pfKnonhE
+[17]: https://www.youtube.com/watch?v=oxnHasftCFA
+[18]: https://m.youtube.com/watch?v=X_wwMJGkxAM
+[19]: https://www.youtube.com/watch?v=eh716SYPQ6g
+[20]: https://www.reddit.com/r/PokemonEmeraldRogue/comments/1e9trps/newbie_tips_for_20/
+[21]: https://www.youtube.com/watch?v=C0xg5eGB66o
+[22]: https://gamefaqs.gamespot.com/boards/661226-pokemon-black-version-2/64468486
+[23]: https://pokemondb.net/pokebase/389368/should-keep-dragon-dance-replace-swords-dance-fraxure-black
+[24]: https://www.youtube.com/watch?v=syGoYgC4k-s
+[25]: https://www.youtube.com/watch?v=WUmODtsA7uA
+[26]: https://pokemonrevolution.net/forum/topic/26240-how-to-deal-with-dragon-dance/
+[27]: https://www.youtube.com/watch?v=Dbc1EZCq0Xc
+[28]: https://www.youtube.com/watch?v=zggzBbXM8XM
